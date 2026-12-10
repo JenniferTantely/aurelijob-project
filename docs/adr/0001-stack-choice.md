@@ -1,6 +1,6 @@
 # 0001. Stack choice
 
-- **Status**: accepted
+- **Status**: accepted; the Releases row is superseded by [0004](0004-no-release-automation.md)
 - **Date**: 2026-12-10
 - **Milestone**: M0 (see [PLAN.md](../PLAN.md))
 
