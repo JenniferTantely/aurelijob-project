@@ -64,9 +64,14 @@ I can collect offers from public remote job APIs and browse them in the dashboar
 
 ### M2 — Madagascar sources and scheduled collection
 
-- [ ] At least one Madagascar job site, after checking its terms and `robots.txt`
-- [ ] The collection runs every day without me (scheduler to choose, ADR)
-- [ ] The database and the dashboard are hosted for free (choice in an ADR)
+- [x] At least one Madagascar job site, after checking its terms and `robots.txt` (Madajob;
+      the others forbid automated access, see ADR 0002)
+- [x] Offers that leave a source listing every open offer are retired, with a guard against
+      mass retirement
+- [ ] The collection runs every day without me (GitHub Actions cron, ADR 0005): written, to
+      verify once the `DATABASE_URL` secret is set
+- [ ] The database and the dashboard are hosted for free (Neon and Streamlit Community Cloud,
+      ADR 0005): steps in `docs/deploy.md`, to do
 
 ### M3 — Semantic search (the R of RAG)
 
@@ -92,8 +97,7 @@ Move each answer to an ADR.
 
 - Third remote source: We Work Remotely (RSS, explicit "Africa Only" and "EMEA Only" regions)
   checks out; Remotive disallows `/api/*` in robots.txt; RemoteOK is mostly "US Only".
-- Which Madagascar sites allow automated access?
-- Hosting for the dashboard: Hugging Face Spaces or Streamlit Community Cloud? And the database:
-  Neon (with pgvector)?
+- Madagascar sites: Asako (about 50 IT offers), MadagascarEmploi and PortalJob forbid
+  automated access in their terms; asking them for written permission would open them up.
 - Models: which embedding model (multilingual, French and English), and is the LLM run locally
   with `transformers` or through Hugging Face Inference Providers (free quota)?

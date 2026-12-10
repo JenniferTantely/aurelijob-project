@@ -24,6 +24,18 @@ second per site, uses timeouts, and keeps only the fields it needs with a link t
   and fragile.
 - **A paid aggregator API**: clean, but not free.
 
+## Sources checked
+
+| Site | Verdict (2026-12-10) |
+| --- | --- |
+| Himalayas, Jobicy | APIs, automated use allowed with credit: used |
+| We Work Remotely | RSS, allowed with backlinks: candidate |
+| Remotive | `robots.txt` disallows `/api/*`: not used |
+| Madajob (madajob.mg) | No `robots.txt`, terms silent: used |
+| Asako (asako.mg) | Terms forbid access by robot or script: not used |
+| MadagascarEmploi | Terms forbid extracting the database, despite an RSS feed: not used |
+| PortalJob Madagascar | Terms forbid reuse, API blocked: not used |
+
 ## Consequences
 
 - Fewer sources, but stable ones.

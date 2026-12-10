@@ -9,16 +9,18 @@
 
 ## Status
 
-M1 done: offers from Himalayas and Jobicy, filtered and shown in the dashboard. The roadmap is in [docs/PLAN.md](docs/PLAN.md), what actually works is in
+M1 done, M2 in progress: three sources, daily runs and hosting being set up. The roadmap is in [docs/PLAN.md](docs/PLAN.md), what actually works is in
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## What it does
 
-- Collects IT and digital offers from public job APIs (Himalayas, Jobicy)
+- Collects IT and digital offers from public job APIs (Himalayas, Jobicy) and the Madajob job
+  pages, every day
 - Keeps only offers open from Madagascar: worldwide, EMEA or Africa, UTC+3 accepted
 - Shows them in a dashboard with filters, and lets me track each one (status, star, notes)
 
-Next: Madagascar job sites and daily runs (M2), then the AI part:
+Hosting: Neon, GitHub Actions and Streamlit Community Cloud ([docs/deploy.md](docs/deploy.md)).
+Next, the AI part:
 
 - Search offers by meaning, score them against my profile and explain the score (RAG, Hugging Face
   models)

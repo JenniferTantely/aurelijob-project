@@ -85,3 +85,40 @@ Status: complete on 2026-12-10
 - Offers that disappear from a source stay until they expire; a "not seen for 21 days" rule
   waits for scheduled runs (M2)
 - Dates in the Sources table use the server's time zone
+
+## M2 — Madagascar sources and scheduled collection
+
+Status: in progress (code done; hosting to set up, see docs/deploy.md)
+
+### What shipped
+
+- Madajob source (HTML pages, `selectolax`): the listing, then the page of each offer that
+  could be a digital job; the work mode tag sets on site, hybrid or remote
+- Offers gone from a source that lists every open offer (Himalayas, Madajob) are retired after
+  3 days without being seen, never more than half of them at once; they come back if listed
+  again (migration `0003`)
+- Hosted database URLs (`postgresql://`, as Neon gives them) work as is
+- Daily collection workflow (`.github/workflows/collect.yml`): migrations, then collect
+- Streamlit Cloud secrets read by the dashboard; deployment guide `docs/deploy.md`
+
+### Verified
+
+- `make ci`: 97 unit tests green; `make test-integration`: 13 tests green
+- Real collection with the three sources in about 70 seconds: Madajob 74 offers, 6 kept;
+  migration `0003` applied on the local database
+
+### Not verified
+
+- The workflow on GitHub, Neon and Streamlit Cloud: they need the accounts and the secret
+- Python 3.14 on Streamlit Cloud: not listed in its docs
+
+### Decisions
+
+- ADR-0005: Hosting ([link](adr/0005-hosting.md)); ADR-0002 gained the table of checked sites
+
+### Known problems and risks
+
+- Madajob's category is the employer's sector; keywords still let in energy jobs ("Digital
+  Power Engineer", "Solar Product Manager")
+- Madajob has no API: a change of its page layout stops the source (reported as a warning and
+  a `partial` run, nothing retired)
