@@ -1,0 +1,193 @@
+{
+  "apiVersion": "2.4.1",
+  "documentationUrl": "https://jobi.cy/apidocs",
+  "unifiedEndpoint": "https://jobicy.com/api/jobs",
+  "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+  "jobCount": 6,
+  "lastUpdate": "2026-12-10T07:50:43+00:00",
+  "nextCursor": null,
+  "hasMore": false,
+  "appliedFilters": {
+    "count": 100,
+    "geo": "anywhere,emea",
+    "industry": "admin,cybersecurity,data-science,design-multimedia,engineering"
+  },
+  "jobs": [
+    {
+      "id": 168291,
+      "url": "https://jobicy.com/jobs/168291-ai-staff-application-security-engineer-germany-remote",
+      "jobSlug": "168291-ai-staff-application-security-engineer-germany-remote",
+      "jobTitle": "AI Staff Application Security Engineer | Germany | Remote",
+      "companySlug": "grafana-labs",
+      "companyName": "Grafana Labs",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2021/11/42a3c42246467ec231dd876e92b63452.jpeg",
+      "jobIndustry": [
+        "Cybersecurity"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "Germany,  Ireland,  Spain,  Sweden,  UK",
+      "jobLevel": "Senior",
+      "jobExcerpt": "Grafana Labs is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry at scale. Built on open source and open standards and designed for interoperability across any stack, Grafana Cloud brings AI to observability and observability to AI, giving&hellip;",
+      "jobDescription": "<p><a href=\"https://jobicy.com/company/grafana-labs\" target=\"_blank\" rel=\"noopener\">Grafana Labs</a> is the company behind Grafana Cloud, the fully managed observability platform trusted by more than 10,000 organizations to ensure reliability, resolve incidents faster, and optimize telemetry at scale. Built on open source and open standards and designed for interoperability across any stack, Grafana Cloud brings AI to observability and observability to AI, giving teams (and their agents) unified visibility so they can see, understand, and act on all their disparate data, wherever it lives, and</p>",
+      "pubDate": "2026-12-10T07:50:43+00:00",
+      "expiryDate": "2027-01-09T23:59:59+00:00",
+      "salaryMin": 128000,
+      "salaryMax": 160000,
+      "salaryCurrency": "EUR",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 168283,
+      "url": "https://jobicy.com/jobs/168283-gtm-engineer-7",
+      "jobSlug": "168283-gtm-engineer-7",
+      "jobTitle": "GTM Engineer",
+      "companySlug": "tailscale",
+      "companyName": "Tailscale",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/d3fa2e99-221.png",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [],
+      "jobGeo": "UK",
+      "jobLevel": "Any",
+      "jobExcerpt": "Thank you for considering Tailscale. If this job description resonates with you, please apply. Frequently cited statistics show that people who identify with historically marginalized groups are likely to apply to jobs only if they meet 100% of the qualifications. We encourage you to help us break that statistic! About Tailscale Tailscale is making safe&hellip;",
+      "jobDescription": "<p>Thank you for considering <a href=\"https://jobicy.com/company/tailscale\" target=\"_blank\" rel=\"noopener\">Tailscale</a>. If this job description resonates with you, please apply. <em>Frequently cited statistics show that people who identify with historically marginalized groups are likely to apply to jobs only if they meet 100% of the qualifications. </em><em>We encourage you to help us break that statistic!</em></p>\n<p><strong>About Tailscale </strong></p>\n<p>Tailscale is making safe connection effortless by delivering software that makes it easy to securely interconnect people and their dev</p>",
+      "pubDate": "2026-12-10T07:50:10+00:00",
+      "expiryDate": "2027-01-09T23:59:59+00:00",
+      "salaryMin": 112970,
+      "salaryMax": 141410,
+      "salaryCurrency": "GBP",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 168269,
+      "url": "https://jobicy.com/jobs/168269-applied-researcher-scientific-ai",
+      "jobSlug": "168269-applied-researcher-scientific-ai",
+      "jobTitle": "Applied Researcher - Scientific AI",
+      "companySlug": "prime-intellect",
+      "companyName": "Prime Intellect",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/12/abb5b34dc296-221.webp",
+      "jobIndustry": [
+        "Data Science & Analytics"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [],
+      "jobGeo": "Germany,  UK,  USA",
+      "jobLevel": "Any",
+      "jobExcerpt": "Own Your Intelligence Prime Intellect is building the open superintelligence stack: the infrastructure frontier AI labs build internally, made available to every ambitious AI team. Our platform, Lab, unifies compute, environments, evaluations, secure sandboxes, high-performance training, and deployment into one full-stack system for post-training at frontier scale - from SFT and RL to tool use,&hellip;",
+      "jobDescription": "<h3><strong>Own Your Intelligence</strong></h3>\n<p><a href=\"https://jobicy.com/company/prime-intellect\" target=\"_blank\" rel=\"noopener\">Prime Intellect</a> is building the open superintelligence stack: the infrastructure frontier AI labs build internally, made available to every ambitious AI team.</p>\n<p>Our platform, Lab, unifies compute, environments, evaluations, secure sandboxes, high-performance training, and deployment into one full-stack system for post-training at frontier scale - from SFT and RL to tool use, agent workflows, and continuously improving production models. We are building</p>",
+      "pubDate": "2026-12-10T04:54:32+00:00",
+      "expiryDate": "2027-01-09T23:59:59+00:00",
+      "salaryMin": 150000,
+      "salaryMax": 300000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 168267,
+      "url": "https://jobicy.com/jobs/168267-applied-researcher-continual-learning",
+      "jobSlug": "168267-applied-researcher-continual-learning",
+      "jobTitle": "Applied Researcher - Continual Learning",
+      "companySlug": "prime-intellect",
+      "companyName": "Prime Intellect",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/12/abb5b34dc296-221.webp",
+      "jobIndustry": [
+        "Data Science & Analytics"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [],
+      "jobGeo": "UK,  USA",
+      "jobLevel": "Any",
+      "jobExcerpt": "Own Your Intelligence Prime Intellect is building the open superintelligence stack: the infrastructure frontier AI labs build internally, made available to every ambitious AI team. Our platform, Lab, unifies compute, environments, evaluations, secure sandboxes, high-performance training, and deployment into one full-stack system for post-training at frontier scale - from SFT and RL to tool use,&hellip;",
+      "jobDescription": "<h3><strong>Own Your Intelligence</strong></h3>\n<p><a href=\"https://jobicy.com/company/prime-intellect\" target=\"_blank\" rel=\"noopener\">Prime Intellect</a> is building the open superintelligence stack: the infrastructure frontier AI labs build internally, made available to every ambitious AI team.</p>\n<p>Our platform, Lab, unifies compute, environments, evaluations, secure sandboxes, high-performance training, and deployment into one full-stack system for post-training at frontier scale - from SFT and RL to tool use, agent workflows, and continuously improving production models. We are building</p>",
+      "pubDate": "2026-12-10T04:54:01+00:00",
+      "expiryDate": "2027-01-09T23:59:59+00:00",
+      "salaryMin": 150000,
+      "salaryMax": 300000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 168264,
+      "url": "https://jobicy.com/jobs/168264-customer-reliability-engineer-infrastructure-ireland",
+      "jobSlug": "168264-customer-reliability-engineer-infrastructure-ireland",
+      "jobTitle": "Customer Reliability Engineer - Infrastructure - Ireland",
+      "companySlug": "astronomer",
+      "companyName": "Astronomer",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2022/08/7a77cfb5b26b29196d5ed8cd14a3103a.jpg",
+      "jobIndustry": [
+        "DevOps & Infrastructure"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [],
+      "jobGeo": "Europe",
+      "jobLevel": "Any",
+      "jobExcerpt": "Astronomer empowers data teams to bring mission-critical software, analytics, and AI to life and is the company behind Astro, the industry-leading unified DataOps platform powered by Apache Airflow®. Astro accelerates building reliable data products that unlock insights, unleash AI value, and power data-driven applications. Trusted by more than 900 of the world’s leading enterprises, including&hellip;",
+      "jobDescription": "<p><a href=\"https://jobicy.com/company/astronomer\" target=\"_blank\" rel=\"noopener\">Astronomer</a> empowers data teams to bring mission-critical software, analytics, and AI to life and is the company behind Astro, the industry-leading unified DataOps platform powered by Apache Airflow®. Astro accelerates building reliable data products that unlock insights, unleash AI value, and power data-driven applications. Trusted by more than 900 of the world’s leading enterprises, including Datadog, American Express, Expedia, Adobe, Autodesk, Together AI, and more, Astronomer lets businesses do more with t</p>",
+      "pubDate": "2026-12-10T04:53:53+00:00",
+      "expiryDate": "2027-01-09T23:59:59+00:00",
+      "salaryMin": 80000,
+      "salaryMax": 85000,
+      "salaryCurrency": "EUR",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 160701,
+      "url": "https://jobicy.com/jobs/160701-staff-backend-software-engineer",
+      "jobSlug": "160701-staff-backend-software-engineer",
+      "jobTitle": "Staff Backend Software Engineer",
+      "companySlug": "notabene",
+      "companyName": "Notabene",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/4a566d51800a-221.webp",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "EMEA",
+      "jobLevel": "Senior",
+      "jobExcerpt": "About Notabene Notabene is on a mission to make crypto a part of the everyday economy. Leading crypto organizations use our tools to reduce transaction risk and make crypto transfers safe. Working across three continents in eight countries, the Notabene team serves our fantastic community of 100+ customers, including financial institutions, fintechs, exchanges, and more.&hellip;",
+      "jobDescription": "<p><strong>About <a href=\"https://jobicy.com/company/notabene\" rel=\"noopener\" target=\"_blank\">Notabene</a></strong></p>\n<p>Notabene is on a mission to make crypto a part of the everyday economy. Leading crypto organizations use our tools to reduce transaction risk and make crypto transfers safe. Working across three continents in eight countries, the Notabene team serves our fantastic community of 100+ customers, including financial institutions, fintechs, exchanges, and more. Our co-founders spearheaded foundational Self Sovereign Identity protocols and use-cases. This technology is key to th</p>",
+      "pubDate": "2026-12-10T03:13:13+00:00",
+      "expiryDate": "2027-01-10T23:59:59+00:00"
+    }
+  ],
+  "statusCode": 200,
+  "success": true
+}

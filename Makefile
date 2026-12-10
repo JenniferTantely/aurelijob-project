@@ -1,5 +1,5 @@
 # Project commands. Every tool runs through uv, from the project's virtual environment.
-.PHONY: install dev lint lint-fix typecheck test deps unused ci db-up db-down db-migrate db-revision
+.PHONY: install dev lint lint-fix typecheck test test-integration deps unused ci db-up db-down db-migrate db-revision
 
 install: ## Install the dependencies and the git hooks
 	uv sync
@@ -19,8 +19,12 @@ lint-fix: ## Fix lint and formatting
 typecheck: ## Static types (mypy strict)
 	uv run mypy
 
-test: ## Unit tests
+test: ## Unit tests (the integration tests are skipped without TEST_DATABASE_URL)
 	uv run pytest
+
+test-integration: ## Repository tests on the local database (run `make db-up` first)
+	TEST_DATABASE_URL=postgresql+psycopg://aurelijob:aurelijob@localhost:5434/aurelijob \
+		uv run pytest tests/integration
 
 deps: ## Missing, unused or misplaced dependencies
 	uv run deptry src migrations
