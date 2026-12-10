@@ -45,6 +45,12 @@ class SearchProfile(BaseModel):
     def title_is_excluded(self, title: str) -> bool:
         return bool(self._exclude and self._exclude.search(fold(title)))
 
+    def could_be_digital(self, title: str, categories: tuple[str, ...]) -> bool:
+        """The digital job rules alone, before the location: worth reading the offer page?"""
+        if self.title_is_excluded(title):
+            return False
+        return self.has_digital_category(categories) or self.title_is_digital(title)
+
 
 def _words_pattern(words: tuple[str, ...]) -> re.Pattern[str]:
     """Match any of the words as a whole word (".net" and "c++" work too)."""

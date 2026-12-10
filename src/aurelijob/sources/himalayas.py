@@ -23,6 +23,7 @@ class Himalayas:
     name = "himalayas"
     label = "Himalayas"
     homepage = "https://himalayas.app"
+    lists_every_open_offer = True
 
     def __init__(self, max_pages: int = 80) -> None:
         self.max_pages = max_pages

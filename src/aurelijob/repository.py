@@ -51,10 +51,16 @@ _REFRESHED = (
     "posted_at",
     "expires_at",
     "last_seen_at",
+    "gone_at",
     "raw",
 )
 # Columns that are legitimately reset to NULL by a new collection.
-_NULLABLE_ON_PURPOSE = frozenset({"reject_reason"})
+_NULLABLE_ON_PURPOSE = frozenset({"reject_reason", "gone_at"})
+# A source run that would retire more than this share of its open offers is suspicious (a
+# layout change, a partial answer): nothing is retired then.
+# Below MIN_GUARDED_OFFERS open offers, a small source may legitimately empty out.
+MAX_GONE_SHARE = 0.5
+MIN_GUARDED_OFFERS = 10
 
 
 @dataclass(frozen=True)
@@ -114,6 +120,20 @@ def link_duplicates(session: Session) -> None:
     )
 
 
+def mark_gone(session: Session, source: str, seen_before: datetime, now: datetime) -> int | None:
+    """Retire the open offers of `source` last seen before `seen_before`. Returns how many,
+    or None when that would retire more than MAX_GONE_SHARE of many (nothing is changed)."""
+    open_offers = and_(Offer.source == source, Offer.gone_at.is_(None))
+    total = session.scalar(select(func.count()).where(open_offers)) or 0
+    stale = and_(open_offers, Offer.last_seen_at < seen_before)
+    gone = session.scalar(select(func.count()).where(stale)) or 0
+    if total >= MIN_GUARDED_OFFERS and gone / total > MAX_GONE_SHARE:
+        return None
+    if gone:
+        session.execute(update(Offer).where(stale).values(gone_at=now))
+    return gone
+
+
 @dataclass(frozen=True)
 class OfferQuery:
     """The dashboard filters. The defaults show what I want to see first."""
@@ -128,6 +148,7 @@ class OfferQuery:
     include_rejected: bool = False
     include_duplicates: bool = False
     include_expired: bool = False
+    """Also show offers past their expiry date or gone from their source."""
     limit: int = 50
     offset: int = 0
 
@@ -192,6 +213,7 @@ def _conditions(query: OfferQuery, now: datetime) -> list[ColumnElement[bool]]:
         conditions.append(Offer.duplicate_of_id.is_(None))
     if not query.include_expired:
         conditions.append(or_(Offer.expires_at.is_(None), Offer.expires_at > now))
+        conditions.append(Offer.gone_at.is_(None))
     return conditions
 
 

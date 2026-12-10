@@ -50,7 +50,8 @@ class _TextExtractor(HTMLParser):
 def html_to_text(html: str) -> str:
     """Plain text from an HTML description, one paragraph per line."""
     extractor = _TextExtractor()
-    extractor.feed(html)
+    # NFKC turns the "bold" Unicode letters pasted from social media into plain ones.
+    extractor.feed(unicodedata.normalize("NFKC", html))
     extractor.close()
     lines = (" ".join(line.split()) for line in "".join(extractor.chunks).splitlines())
     return "\n".join(line for line in lines if line)

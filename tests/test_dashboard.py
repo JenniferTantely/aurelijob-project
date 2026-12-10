@@ -115,5 +115,5 @@ def test_sources_page_shows_the_last_run(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(repository, "latest_runs", lambda _session: [run])
     app = page("sources_page")
     table = app.dataframe[0].value
-    assert list(table["Status"]) == ["never run", "failed"]
+    assert list(table["Status"]) == ["never run", "failed", "never run"]
     assert "503" in table["Problem"].iloc[1]

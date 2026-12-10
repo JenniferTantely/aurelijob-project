@@ -72,6 +72,8 @@ class Offer(Base):
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    gone_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    """Set when the offer left a source that lists every open offer; cleared if it comes back."""
     raw: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
 
 
@@ -121,5 +123,6 @@ class SourceRun(Base):
     kept: Mapped[int] = mapped_column(default=0)
     added: Mapped[int] = mapped_column(default=0)
     updated: Mapped[int] = mapped_column(default=0)
+    gone: Mapped[int] = mapped_column(default=0)
     warnings: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
     error: Mapped[str | None] = mapped_column(Text)
