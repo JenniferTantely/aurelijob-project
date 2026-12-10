@@ -75,6 +75,7 @@ Status: complete on 2026-12-10
 ### Decisions
 
 - ADR-0003: Offer model, filtering and dedupe ([link](adr/0003-offer-model-and-filtering.md))
+- ADR-0004: No release automation, release-please removed ([link](adr/0004-no-release-automation.md))
 
 ### Known problems and risks
 

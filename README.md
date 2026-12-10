@@ -26,7 +26,7 @@ Next: Madagascar job sites and daily runs (M2), then the AI part:
 ## Tech stack
 
 Python 3.14 · uv · Streamlit · Pydantic · SQLAlchemy + Alembic · PostgreSQL + pgvector · pytest ·
-Ruff · mypy · Lefthook · release-please.
+Ruff · mypy · Lefthook.
 
 ## Getting started
 

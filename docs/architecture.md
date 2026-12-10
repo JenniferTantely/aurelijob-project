@@ -85,4 +85,3 @@ PostgreSQL 17 with pgvector, through SQLAlchemy 2 and psycopg 3. Locally in Dock
 - GitHub Actions CI on pull requests, for public repositories only; `make ci` is the check
   otherwise.
 - Dependabot proposes dependency updates once a month.
-- release-please opens a release pull request (version + CHANGELOG) from the Conventional Commits.

@@ -31,7 +31,7 @@ original posting.
 
 ## Milestones
 
-One milestone = one branch (`feat/m<N>-<name>`), one pull request, one release. Each one ends
+One milestone = one branch (`feat/m<N>-<name>`) and one pull request. Each one ends
 with something that runs and is verified, and its results go in [PROGRESS.md](PROGRESS.md).
 
 ### M0 — Foundations

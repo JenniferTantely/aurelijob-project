@@ -32,7 +32,7 @@ fix: skip offers without a url
 ```
 
 The `commit-msg` hook (`scripts/check_commit_msg.py`) refuses messages that do not follow the
-format. release-please uses these messages to compute the version and write the CHANGELOG.
+format.
 
 ## Before pushing
 
