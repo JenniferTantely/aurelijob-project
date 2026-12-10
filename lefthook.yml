@@ -1,0 +1,18 @@
+# https://lefthook.dev - hooks are installed by `make install`.
+pre-commit:
+  commands:
+    ruff:
+      glob: "*.py"
+      run: uv run ruff check --fix {staged_files} && uv run ruff format {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    conventional-commits:
+      run: uv run python scripts/check_commit_msg.py {1}
+
+# The same checks as the CI. In a private repository the CI does not run, so this is the check.
+pre-push:
+  commands:
+    ci:
+      run: make ci

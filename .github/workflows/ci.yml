@@ -1,0 +1,43 @@
+name: CI
+
+# Private repositories have a monthly quota of Actions minutes, so this workflow only checks
+# public repositories. In a private one the job is skipped and the same checks run locally:
+# `make ci`, which the pre-push hook starts by itself. To run it once on a private repository
+# anyway, start it by hand from the Actions tab.
+on:
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Commits, lint, typecheck, deps, test
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Conventional commits
+        if: github.event_name == 'pull_request'
+        run: |
+          for sha in $(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/msg"
+            uv run python scripts/check_commit_msg.py "$RUNNER_TEMP/msg"
+          done
+      - run: make ci
