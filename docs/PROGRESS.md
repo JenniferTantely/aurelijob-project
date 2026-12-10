@@ -36,3 +36,51 @@ Status: complete on 2026-12-10
 ### Known problems and risks
 
 - None yet
+
+## M1 — Collect remote offers
+
+Status: complete on 2026-12-10
+
+### What shipped
+
+- Sources Himalayas and Jobicy (public APIs, terms checked and noted in each module), through a
+  polite HTTP client: plain User-Agent, one request per second per host, retries that honor
+  `Retry-After`
+- Filters: digital job rules in `search.toml`; "open from Madagascar" from regions, time zones
+  (UTC+3) and "<place> only" in titles
+- Tables `offers`, `offer_states`, `source_runs` (migration `0002`); upsert that keeps my data
+  and `first_seen_at`; duplicates linked across sources
+- CLI `aurelijob collect` and `aurelijob refilter`
+- Dashboard: Offers page (filters, cards, source credit, status, star, notes, rejected and
+  duplicate views) and Sources page (last runs, "Collect now", "Run the filters again")
+
+### Verified
+
+- `make ci`: lint, format, mypy (43 files), deptry, vulture, 83 unit tests: green
+- `make test-integration` on the Docker PostgreSQL: 9 tests green (upsert, dedupe, search
+  filters, states, collection with a failing source, refilter)
+- Real collection: Himalayas 1,088 offers fetched, Jobicy 292, in about 65 seconds; after
+  tuning the keywords, 414 offers shown (digital, open from Madagascar, not expired, no
+  duplicates)
+- Dashboard opened in Chrome: offer cards, details with paragraphs, source credit links,
+  Sources table with the last runs
+
+### Not verified
+
+- Saving a status from the browser (covered by an `AppTest` test and an integration test, not
+  clicked by hand)
+- "Collect now" from the dashboard (the same function as the CLI, which was run)
+- The GitHub CI with its PostgreSQL service: the repository is private, so the job is skipped
+
+### Decisions
+
+- ADR-0003: Offer model, filtering and dedupe ([link](adr/0003-offer-model-and-filtering.md))
+
+### Known problems and risks
+
+- Keyword rules still let some non-digital offers through (a source's "Design" category holds
+  fashion stylists); M3 and M4 address it
+- "Collect now" blocks the page for about a minute
+- Offers that disappear from a source stay until they expire; a "not seen for 21 days" rule
+  waits for scheduled runs (M2)
+- Dates in the Sources table use the server's time zone

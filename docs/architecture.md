@@ -13,13 +13,18 @@ Overview of Aurelijob. The structuring decisions are in [`docs/adr/`](adr/).
 
 ## Flow
 
-Today (M0):
+Today (M1):
 
 ```
-Browser ──► Streamlit (dashboard/app.py) ──► aurelijob.db ──► PostgreSQL + pgvector
+Himalayas, Jobicy APIs ──► sources/ (PoliteClient) ──► filters (search.toml, location.py)
+                                                          │
+                              collect.py ──► repository.py ──► PostgreSQL
+                                   ▲                              ▲
+         `aurelijob collect` ──────┘                              │
+Browser ──► Streamlit (Offers, Sources pages) ────────────────────┘
 ```
 
-Target (M1 to M5):
+Target (M2 to M5):
 
 ```
 Job APIs / feeds / sites ──► sources/ ──► filters + dedupe ──► PostgreSQL
@@ -34,14 +39,30 @@ Browser ──► Streamlit ──► search, match scores, questions ◄── 
 | Path                         | Role                                                        |
 | ---------------------------- | ----------------------------------------------------------- |
 | `src/aurelijob/config.py`    | Settings from the environment and `.env`                    |
+| `src/aurelijob/offers.py`    | `OfferIn`, the offer every source returns                   |
+| `src/aurelijob/sources/`     | One module per job site, `Source` protocol, `FetchResult`   |
+| `src/aurelijob/http.py`      | `PoliteClient`: User-Agent, pacing, retries                 |
+| `src/aurelijob/location.py`  | Open from Madagascar: regions, time zones, title            |
+| `src/aurelijob/search_profile.py`, `filters.py` | Digital job rules (`search.toml`) and the verdict |
+| `src/aurelijob/normalize.py` | Text folding, dedupe key, HTML to text                      |
+| `src/aurelijob/repository.py`| Every query on the tables                                   |
+| `src/aurelijob/collect.py`   | Fetch, judge, store, link duplicates; refilter              |
+| `src/aurelijob/cli.py`       | `aurelijob collect`, `aurelijob refilter`                   |
 | `src/aurelijob/db/`          | Engine and `ping()`, SQLAlchemy models                      |
-| `src/aurelijob/dashboard/`   | Streamlit pages                                             |
+| `src/aurelijob/dashboard/`   | Streamlit app, Offers and Sources pages, display helpers    |
+| `search.toml`                | Which offers count as digital jobs                          |
 | `migrations/`                | Alembic environment and versions                            |
 | `scripts/`                   | Tooling (commit message check)                              |
 | `tests/`                     | pytest                                                      |
 
-Planned: `src/aurelijob/sources/` (one module per site, M1), `src/aurelijob/ai/` (embeddings,
-LLM, M3+).
+Planned: `src/aurelijob/ai/` (embeddings, LLM, M3+).
+
+## Tables
+
+- `offers`: every collected offer, kept or rejected (`passed_filters`, `reject_reason`), unique
+  per `(source, source_job_id)`; `duplicate_of_id` links the same job seen elsewhere.
+- `offer_states`: my status, star and notes per offer; never written by a collection.
+- `source_runs`: one row per source and run, with counts, warnings and error.
 
 ## Environment
 
