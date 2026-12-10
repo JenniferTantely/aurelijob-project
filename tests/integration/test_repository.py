@@ -133,12 +133,12 @@ def test_collect_records_each_run_and_survives_a_failing_source(session: Session
 
 
 def test_refilter_applies_a_changed_profile(session: Session) -> None:
-    repository.upsert_offers(session, [row(title="Voice Actor")])
+    repository.upsert_offers(session, [row(title="Sales Lead", categories=())])
     assert not stored(session)[0].passed_filters
     profile = project_profile().model_copy(
         update={
             "digital": project_profile().digital.model_copy(
-                update={"exclude_title_keywords": (), "title_keywords": ("voice actor",)}
+                update={"exclude_title_keywords": (), "title_keywords": ("sales lead",)}
             )
         }
     )

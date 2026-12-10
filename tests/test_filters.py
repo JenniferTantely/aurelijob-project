@@ -29,7 +29,7 @@ def test_rejects_a_job_that_is_not_digital() -> None:
 
 
 def test_exclusions_win_over_digital_categories() -> None:
-    verdict = run(title="Polish Voice Actor - AI Trainer", categories=("Data Science",))
+    verdict = run(title="Sales Engineer", categories=("Software Engineering",))
     assert verdict.reject_reason is RejectReason.EXCLUDED_TITLE
 
 
@@ -39,3 +39,7 @@ def test_rejects_a_digital_job_closed_to_madagascar() -> None:
 
 def test_rejects_a_digital_job_outside_the_time_zone() -> None:
     assert run(timezones=(-8.0, -5.0)).reject_reason is RejectReason.TIMEZONE
+
+
+def test_keeps_an_ai_trainer_gig_open_worldwide() -> None:
+    assert run(title="Language Alignment Partner - Freelance AI Trainer Project").kept

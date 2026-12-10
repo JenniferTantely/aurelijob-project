@@ -23,7 +23,14 @@ def test_categories_match_without_case() -> None:
 
 
 def test_exclusions_match_titles() -> None:
-    assert project_profile().title_is_excluded("Spanish Voice Actor - AI Trainer")
+    assert project_profile().title_is_excluded("Senior Account Executive")
+
+
+def test_ai_trainer_gigs_count_as_digital() -> None:
+    profile = project_profile()
+    assert profile.title_is_digital("Spanish Voice Actor - AI Trainer")
+    assert profile.title_is_digital("Bangla AI Evaluation Specialist")
+    assert not profile.title_is_excluded("Spanish Voice Actor - AI Trainer")
 
 
 def test_refuses_an_empty_keyword_list(tmp_path: Path) -> None:

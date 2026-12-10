@@ -5,9 +5,8 @@
 # digital job: its title has none of `exclude_title_keywords`, and either one of its source
 # categories is in `categories` or its title has one of `title_keywords`.
 # Keywords match whole words, without case or accents. Generic words such as "engineer" or
-# "ai" alone are left out on purpose: they pulled in mechanical engineers.
-# "AI trainer" annotation and evaluation gigs (often for one language) are excluded below,
-# even when a source files them under Data Science: remove that block to see them.
+# "ai" alone are left out on purpose: they pulled in mechanical engineers. "AI trainer"
+# annotation and evaluation gigs are wanted: they get their own keywords below.
 
 [digital]
 categories = [
@@ -43,12 +42,12 @@ title_keywords = [
   "qa", "tester", "test automation",
   "ux", "ui", "product designer", "product manager", "product owner", "scrum master",
   "seo", "digital", "numerique", "informatique", "tech lead", "cto",
+  # AI trainer gigs: annotation, evaluation and data work for AI models
+  "ai trainer", "ai trainers", "ai training", "ai evaluation", "ai evaluator",
+  "ai qa trainer", "llm evaluation", "annotation", "annotator",
 ]
 
 exclude_title_keywords = [
   "sales", "account executive", "account manager", "business development", "recruiter",
   "nurse", "physician", "accountant", "lawyer", "attorney", "driver",
-  # AI trainer gigs
-  "ai trainer", "ai trainers", "ai training", "ai evaluation", "ai qa trainer", "voice actor",
-  "language specialist", "language expert", "language evaluator", "annotation",
 ]

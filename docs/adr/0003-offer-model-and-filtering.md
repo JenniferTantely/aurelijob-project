@@ -27,7 +27,8 @@ the ideas that fit ADR 0001 and ADR 0002. No code was copied.
   (hiresignal's remote scope idea).
 - **Digital job** is decided by rules in `search.toml`: title exclusions first, then a source
   category or a title keyword. Generic words ("engineer", "ai") are not keywords: on real data
-  they let in mechanical engineers and AI-trainer gigs.
+  they let in mechanical engineers. AI-trainer gigs (annotation and evaluation work, open
+  worldwide) are wanted and matched by their own keywords.
 - **Duplicates are linked, not deleted**: offers with the same normalized company and title
   point to the oldest one through `duplicate_of_id` and are shown once, with "Also on".
 - **Every run is recorded** in `source_runs` and shown on the Sources page.

@@ -56,12 +56,12 @@ Status: complete on 2026-12-10
 
 ### Verified
 
-- `make ci`: lint, format, mypy (43 files), deptry, vulture, 83 unit tests: green
+- `make ci`: lint, format, mypy (43 files), deptry, vulture, 85 unit tests: green
 - `make test-integration` on the Docker PostgreSQL: 9 tests green (upsert, dedupe, search
   filters, states, collection with a failing source, refilter)
 - Real collection: Himalayas 1,088 offers fetched, Jobicy 292, in about 65 seconds; after
-  tuning the keywords, 414 offers shown (digital, open from Madagascar, not expired, no
-  duplicates)
+  tuning the keywords, 673 offers shown (digital, open from Madagascar, not expired, no
+  duplicates), 302 of them AI trainer gigs
 - Dashboard opened in Chrome: offer cards, details with paragraphs, source credit links,
   Sources table with the last runs
 
