@@ -1,0 +1,33 @@
+name: Daily collection
+
+# Every morning in Madagascar: apply pending migrations, then fetch every source into the hosted
+# database. Needs the repository secret DATABASE_URL (see docs/deploy.md). About two minutes
+# of Actions time per run. Can also be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "0 3 * * *" # 03:00 UTC = 06:00 in Madagascar
+  workflow_dispatch:
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - name: Migrations
+        run: uv run alembic upgrade head
+      - name: Collect
+        run: uv run aurelijob collect
