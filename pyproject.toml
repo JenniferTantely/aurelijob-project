@@ -10,12 +10,16 @@ license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
+    "httpx>=0.29.0",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
     "streamlit>=1.68.0",
 ]
+
+[project.scripts]
+aurelijob = "aurelijob.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -27,6 +31,7 @@ dev = [
     "lefthook>=2.3.2",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "respx>=0.23.1",
     "ruff>=0.17.6",
     "vulture>=2.16",
 ]
@@ -52,6 +57,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-q", "--strict-markers", "--strict-config"]
+filterwarnings = ["error::DeprecationWarning:aurelijob.*"]
 pythonpath = ["."]
 
 [tool.deptry.per_rule_ignores]

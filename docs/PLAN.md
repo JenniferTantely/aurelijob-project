@@ -48,16 +48,19 @@ No feature work. The project can be cloned, installed, checked and run.
 
 I can collect offers from public remote job APIs and browse them in the dashboard.
 
-- [ ] An `Offer` model (title, company, location, remote, url, published date, source,
-      description, tags) and its table, with a migration
-- [ ] At least two remote job sources through their public API or feed, each with recorded
+- [x] An `Offer` model (title, company, location, remote scope, urls, dates, source,
+      description, categories, salary) and its tables, with a migration
+- [x] Two remote job sources through their public API (Himalayas, Jobicy), each with recorded
       test fixtures
-- [ ] Only IT and digital offers are kept (keyword rules, tested on examples)
-- [ ] Only offers in Madagascar or remote and open worldwide (or Africa) are kept
-- [ ] The same offer collected twice is stored once (dedupe on the url, then on title and company)
-- [ ] `uv run aurelijob collect` runs every source and prints how many offers were added
-- [ ] The dashboard lists the offers, newest first, with filters (source, keyword, remote) and a
-      link to each posting
+- [x] Only IT and digital offers are kept (rules in `search.toml`, tested on examples)
+- [x] Only offers in Madagascar, or remote and open worldwide or to a region holding
+      Madagascar, within UTC+3, are kept
+- [x] The same offer collected twice is stored once (unique per source; same company and title
+      across sources are linked and shown once)
+- [x] `uv run aurelijob collect` runs every source and prints how many offers were added
+- [x] The dashboard lists the offers, newest first, with filters (text, source, status, age,
+      open from Madagascar, starred) and a link to each posting, credits each source, and lets
+      me track each offer (status, star, notes)
 
 ### M2 — Madagascar sources and scheduled collection
 
@@ -87,8 +90,8 @@ Later, not planned yet: send the best offers to jen-cv-automation to tailor the 
 
 Move each answer to an ADR.
 
-- Which remote job APIs for M1? Candidates to check: Remotive, Jobicy, Arbeitnow, Himalayas,
-  We Work Remotely (RSS).
+- Third remote source: We Work Remotely (RSS, explicit "Africa Only" and "EMEA Only" regions)
+  checks out; Remotive disallows `/api/*` in robots.txt; RemoteOK is mostly "US Only".
 - Which Madagascar sites allow automated access?
 - Hosting for the dashboard: Hugging Face Spaces or Streamlit Community Cloud? And the database:
   Neon (with pgvector)?
