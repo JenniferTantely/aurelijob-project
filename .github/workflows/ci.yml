@@ -21,10 +21,22 @@ permissions:
 
 jobs:
   checks:
-    name: Commits, lint, typecheck, deps, test
+    name: Commits, lint, typecheck, deps, tests
     if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: aurelijob
+          POSTGRES_PASSWORD: aurelijob
+          POSTGRES_DB: aurelijob
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U aurelijob -d aurelijob"
+          --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,3 +53,4 @@ jobs:
             uv run python scripts/check_commit_msg.py "$RUNNER_TEMP/msg"
           done
       - run: make ci
+      - run: make test-integration
