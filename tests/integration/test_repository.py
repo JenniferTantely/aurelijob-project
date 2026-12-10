@@ -106,8 +106,15 @@ class FakeSource:
     label = "Fake"
     homepage = "https://example.com"
 
-    def __init__(self, name: str, offers: list[OfferIn] | None = None, fail: bool = False):
+    def __init__(
+        self,
+        name: str,
+        offers: list[OfferIn] | None = None,
+        fail: bool = False,
+        lists_every_open_offer: bool = False,
+    ):
         self.name = name
+        self.lists_every_open_offer = lists_every_open_offer
         self._offers = offers or []
         self._fail = fail
 
@@ -144,3 +151,46 @@ def test_refilter_applies_a_changed_profile(session: Session) -> None:
     )
     assert refilter(session, profile) == 1
     assert stored(session)[0].passed_filters
+
+
+def test_offers_missing_from_an_exhaustive_source_are_retired(session: Session) -> None:
+    old = NOW - timedelta(days=5)
+    repository.upsert_offers(
+        session, [row(old, source="good", source_job_id=str(i)) for i in range(1, 5)]
+    )
+    still_listed = [make_offer(source="good", source_job_id=str(i)) for i in (1, 2, 3)]
+    source = FakeSource("good", still_listed, lists_every_open_offer=True)
+    with PoliteClient() as client:
+        (report,) = collect(session, [source], project_profile(), client, now=NOW)
+    assert report.gone == 1
+    gone = [o.source_job_id for o in stored(session) if o.gone_at is not None]
+    assert gone == ["4"]
+    # Offers 1 to 3 share a title and a company: shown once.
+    assert repository.search_offers(session, OfferQuery(), NOW)[1] == 1
+
+
+def test_nothing_is_retired_when_most_offers_vanish_at_once(session: Session) -> None:
+    old = NOW - timedelta(days=5)
+    repository.upsert_offers(
+        session, [row(old, source="good", source_job_id=str(i)) for i in range(1, 13)]
+    )
+    source = FakeSource("good", [make_offer(source="good")], lists_every_open_offer=True)
+    with PoliteClient() as client:
+        (report,) = collect(session, [source], project_profile(), client, now=NOW)
+    assert report.status == "partial"
+    assert all(o.gone_at is None for o in stored(session))
+
+
+def test_a_retired_offer_comes_back_when_it_is_listed_again(session: Session) -> None:
+    repository.upsert_offers(session, [row(NOW - timedelta(days=5))])
+    assert repository.mark_gone(session, "test", NOW, NOW) == 1
+    repository.upsert_offers(session, [row()])
+    assert stored(session)[0].gone_at is None
+
+
+def test_feeds_of_recent_offers_retire_nothing(session: Session) -> None:
+    repository.upsert_offers(session, [row(NOW - timedelta(days=30), source="good")])
+    source = FakeSource("good", [make_offer(source="good", source_job_id="2")])
+    with PoliteClient() as client:
+        (report,) = collect(session, [source], project_profile(), client, now=NOW)
+    assert report.gone == 0

@@ -28,6 +28,7 @@ class Jobicy:
     name = "jobicy"
     label = "Jobicy"
     homepage = "https://jobicy.com"
+    lists_every_open_offer = False
 
     def __init__(self, max_pages: int = 10) -> None:
         self.max_pages = max_pages

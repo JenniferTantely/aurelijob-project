@@ -16,7 +16,7 @@ from aurelijob.sources import all_sources
 def format_report(report: RunReport) -> str:
     line = (
         f"{report.source}: {report.status}, {report.fetched} fetched, {report.kept} kept, "
-        f"{report.added} new, {report.updated} updated"
+        f"{report.added} new, {report.updated} updated, {report.gone} gone"
     )
     if report.error:
         line += f"\n  error: {report.error}"
@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     with Session(get_engine()) as session:
         if args.command == "collect":
             with PoliteClient() as client:
-                reports = collect(session, all_sources(), profile, client)
+                reports = collect(session, all_sources(profile), profile, client)
             for report in reports:
                 print(format_report(report))
             return 1 if all(r.status == "failed" for r in reports) else 0

@@ -45,3 +45,9 @@ def test_refuses_an_unknown_key(tmp_path: Path) -> None:
     file.write_text('[digital]\ncategories = ["a"]\ntitle_keywords = ["b"]\ntypo = 1\n')
     with pytest.raises(ValidationError, match="typo"):
         load_search_profile(file)
+
+
+def test_could_be_digital_ignores_the_location() -> None:
+    profile = project_profile()
+    assert profile.could_be_digital("Infographiste", ("COMMERCIAL",))
+    assert not profile.could_be_digital("Chargé de facturation", ("TELECOMMUNICATION",))

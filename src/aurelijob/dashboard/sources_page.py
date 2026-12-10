@@ -30,6 +30,7 @@ def render() -> None:
                 "Fetched": run.fetched if run else 0,
                 "Kept": run.kept if run else 0,
                 "New": run.added if run else 0,
+                "Gone": run.gone if run else 0,
                 "Problem": (run.error or "; ".join(run.warnings[:3])) if run else "",
             }
         )
@@ -47,7 +48,7 @@ def render() -> None:
         with st.spinner("Collecting, about a minute: the sources are asked politely…"):
             profile = load_search_profile(get_settings().search_profile_path)
             with Session(get_engine()) as session, PoliteClient() as client:
-                reports = collect(session, sources, profile, client)
+                reports = collect(session, all_sources(profile), profile, client)
         for report in reports:
             message = f"{report.source}: {report.status}, {report.kept} kept, {report.added} new"
             if report.status == "failed":

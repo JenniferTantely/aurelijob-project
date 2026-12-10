@@ -55,7 +55,7 @@ def _filters() -> OfferQuery:
         with st.expander("More"):
             include_rejected = st.toggle("Show offers rejected by the filters")
             include_duplicates = st.toggle("Show duplicates")
-            include_expired = st.toggle("Show expired offers")
+            include_expired = st.toggle("Show expired or closed offers")
         page = st.number_input("Page", min_value=1, value=1, step=1)
     return OfferQuery(
         text=text,

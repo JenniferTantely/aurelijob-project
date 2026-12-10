@@ -29,5 +29,5 @@ def test_row_of_a_kept_offer_has_no_reject_reason() -> None:
 def test_report_line_names_the_counts_and_the_error() -> None:
     report = RunReport("jobicy", status="failed", error="HTTPStatusError: 503")
     assert format_report(report) == (
-        "jobicy: failed, 0 fetched, 0 kept, 0 new, 0 updated\n  error: HTTPStatusError: 503"
+        "jobicy: failed, 0 fetched, 0 kept, 0 new, 0 updated, 0 gone\n  error: HTTPStatusError: 503"
     )

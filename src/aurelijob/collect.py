@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy.orm import Session
@@ -16,6 +16,9 @@ from aurelijob.offers import OfferIn, WorkplaceType
 from aurelijob.search_profile import SearchProfile
 from aurelijob.sources import Source
 
+# An offer missing from this many days of complete runs is considered gone.
+GONE_AFTER = timedelta(days=3)
+
 
 @dataclass
 class RunReport:
@@ -25,6 +28,7 @@ class RunReport:
     kept: int = 0
     added: int = 0
     updated: int = 0
+    gone: int = 0
     warnings: list[str] = field(default_factory=list)
     error: str | None = None
 
@@ -73,6 +77,7 @@ def to_row(offer: OfferIn, verdict: Verdict, now: datetime) -> dict[str, Any]:
         "expires_at": offer.expires_at,
         "first_seen_at": now,
         "last_seen_at": now,
+        "gone_at": None,
         "raw": offer.raw,
     }
 
@@ -112,6 +117,13 @@ def _run_source(
         report.added, report.updated = counts.added, counts.updated
         report.warnings = result.warnings
         report.status = "ok" if result.complete and not result.warnings else "partial"
+        if source.lists_every_open_offer and result.complete and result.offers:
+            gone = repository.mark_gone(session, source.name, started - GONE_AFTER, started)
+            if gone is None:
+                report.warnings.append("too many offers missing at once: none retired")
+                report.status = "partial"
+            else:
+                report.gone = gone
     except Exception as error:
         session.rollback()
         report = RunReport(source.name, status="failed", error=f"{type(error).__name__}: {error}")
@@ -125,6 +137,7 @@ def _run_source(
             kept=report.kept,
             added=report.added,
             updated=report.updated,
+            gone=report.gone,
             warnings=report.warnings[:50],
             error=report.error,
         )

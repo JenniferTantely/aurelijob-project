@@ -25,6 +25,9 @@ categories = [
   "Web, UI & UX Design",
   "Technical Support",
   "SEO",
+  # Madajob: its category is the employer's sector, not the job (an accounting job at a
+  # telecom company is filed under TELECOMMUNICATION), so only INFORMATIQUE is listed.
+  "INFORMATIQUE",
 ]
 
 title_keywords = [
@@ -42,6 +45,11 @@ title_keywords = [
   "qa", "tester", "test automation",
   "ux", "ui", "product designer", "product manager", "product owner", "scrum master",
   "seo", "digital", "numerique", "informatique", "tech lead", "cto",
+  # French titles
+  "infographiste", "graphiste", "webdesigner", "web designer", "community manager",
+  "reseau", "reseaux", "telecom", "telecoms", "telecommunication", "telecommunications",
+  "technicien informatique", "administrateur systeme", "integrateur", "pupitreur",
+  "analyste programmeur", "chef de projet digital", "chef de projet it",
   # AI trainer gigs: annotation, evaluation and data work for AI models
   "ai trainer", "ai trainers", "ai training", "ai evaluation", "ai evaluator",
   "ai qa trainer", "llm evaluation", "annotation", "annotator",

@@ -16,11 +16,12 @@ Overview of Aurelijob. The structuring decisions are in [`docs/adr/`](adr/).
 Today (M1):
 
 ```
-Himalayas, Jobicy APIs ──► sources/ (PoliteClient) ──► filters (search.toml, location.py)
+Himalayas, Jobicy APIs,
+Madajob pages ──────────► sources/ (PoliteClient) ──► filters (search.toml, location.py)
                                                           │
                               collect.py ──► repository.py ──► PostgreSQL
                                    ▲                              ▲
-         `aurelijob collect` ──────┘                              │
+         `aurelijob collect` ──────┘   (daily: GitHub Actions; hosted: Neon + Streamlit Cloud, ADR 0005)                              │
 Browser ──► Streamlit (Offers, Sources pages) ────────────────────┘
 ```
 
@@ -63,6 +64,7 @@ Planned: `src/aurelijob/ai/` (embeddings, LLM, M3+).
   per `(source, source_job_id)`; `duplicate_of_id` links the same job seen elsewhere.
 - `offer_states`: my status, star and notes per offer; never written by a collection.
 - `source_runs`: one row per source and run, with counts, warnings and error.
+- `offers.gone_at`: set when an offer left a source that lists every open offer.
 
 ## Environment
 

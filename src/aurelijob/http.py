@@ -28,7 +28,7 @@ class PoliteClient:
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._client = httpx.Client(
-            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+            headers={"User-Agent": USER_AGENT},
             timeout=timeout,
             follow_redirects=True,
             transport=transport,
@@ -48,12 +48,21 @@ class PoliteClient:
     def get_json(self, url: str, params: Mapping[str, str | int] | None = None) -> Any:
         return self._get(url, params).json()
 
-    def _get(self, url: str, params: Mapping[str, str | int] | None) -> httpx.Response:
+    def get_text(self, url: str, params: Mapping[str, str | int] | None = None) -> str:
+        """An HTML page, for sources without an API."""
+        return self._get(url, params, accept="text/html").text
+
+    def _get(
+        self,
+        url: str,
+        params: Mapping[str, str | int] | None,
+        accept: str = "application/json",
+    ) -> httpx.Response:
         host = urlsplit(url).netloc
         for attempt in range(1, self._max_attempts + 1):
             self._wait_turn(host)
             try:
-                response = self._client.get(url, params=params)
+                response = self._client.get(url, params=params, headers={"Accept": accept})
             except httpx.TransportError:
                 if attempt == self._max_attempts:
                     raise
