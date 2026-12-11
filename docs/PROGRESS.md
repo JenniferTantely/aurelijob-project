@@ -106,11 +106,14 @@ Status: in progress (code done; hosting to set up, see docs/deploy.md)
 - `make ci`: 97 unit tests green; `make test-integration`: 13 tests green
 - Real collection with the three sources in about 70 seconds: Madajob 74 offers, 6 kept;
   migration `0003` applied on the local database
+- Hosted (2026-12-11): the Streamlit Cloud app runs on Python 3.14 against Neon, asks for the
+  password, lists the offers and shows the three sources with a successful run
+  (Himalayas 1090 fetched / 616 kept, Jobicy 266 / 82, Madajob 74 / 6)
 
 ### Not verified
 
-- The workflow on GitHub, Neon and Streamlit Cloud: they need the accounts and the secret
-- Python 3.14 on Streamlit Cloud: not listed in its docs
+- The daily schedule of the GitHub workflow: the Neon database was filled, but a run started
+  by the cron has not been checked yet
 
 ### Decisions
 

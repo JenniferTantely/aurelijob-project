@@ -70,8 +70,8 @@ I can collect offers from public remote job APIs and browse them in the dashboar
       mass retirement
 - [ ] The collection runs every day without me (GitHub Actions cron, ADR 0005): written, to
       verify once the `DATABASE_URL` secret is set
-- [ ] The database and the dashboard are hosted for free (Neon and Streamlit Community Cloud,
-      ADR 0005): steps in `docs/deploy.md`, to do
+- [x] The database and the dashboard are hosted for free (Neon and Streamlit Community Cloud,
+      ADR 0005 and 0006): steps in `docs/deploy.md`
 
 ### M3 — Semantic search (the R of RAG)
 
