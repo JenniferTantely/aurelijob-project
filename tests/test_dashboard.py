@@ -117,3 +117,41 @@ def test_sources_page_shows_the_last_run(monkeypatch: pytest.MonkeyPatch) -> Non
     table = app.dataframe[0].value
     assert list(table["Status"]) == ["never run", "failed", "never run"]
     assert "503" in table["Problem"].iloc[1]
+
+
+def test_app_asks_for_the_password_before_the_database(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_PASSWORD", "open sesame")
+    pinged: list[bool] = []
+
+    def ping() -> bool:
+        pinged.append(True)
+        return True
+
+    monkeypatch.setattr(db, "ping", ping)
+    app = AppTest.from_file(str(APP), default_timeout=15)
+    app.run()
+    assert app.text_input[0].label == "Password"
+    assert not pinged
+
+
+def test_app_refuses_a_wrong_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_PASSWORD", "open sesame")
+    monkeypatch.setattr(db, "ping", lambda: True)
+    app = AppTest.from_file(str(APP), default_timeout=15)
+    app.run()
+    app.text_input[0].input("guess")
+    app.button[0].click().run()
+    assert app.error[0].value == "Wrong password."
+    assert app.title[0].value == "Aurelijob"
+
+
+def test_app_opens_after_the_right_password(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_PASSWORD", "open sesame")
+    monkeypatch.setattr(db, "ping", lambda: True)
+    monkeypatch.setattr(repository, "search_offers", lambda *_: ([], 0))
+    app = AppTest.from_file(str(APP), default_timeout=15)
+    app.run()
+    app.text_input[0].input("open sesame")
+    app.button[0].click().run()
+    assert not app.exception
+    assert app.title[0].value == "Offers"

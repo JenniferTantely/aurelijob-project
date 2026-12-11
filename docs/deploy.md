@@ -3,7 +3,7 @@
 Aurelijob runs on three free services (ADR 0005):
 
 ```
-GitHub Actions (daily, 06:00 Madagascar) ──► Neon PostgreSQL ◄── Streamlit Community Cloud (private app)
+GitHub Actions (daily, 06:00 Madagascar) ──► Neon PostgreSQL ◄── Streamlit Community Cloud (password)
 ```
 
 The database URL is a secret: it goes into the GitHub and Streamlit secret settings, never into
@@ -35,8 +35,7 @@ the repository, an issue or a chat.
 
 ## 3. Dashboard on Streamlit Community Cloud
 
-1. Sign in on [share.streamlit.io](https://share.streamlit.io) with GitHub and allow access to
-   the private repository.
+1. Sign in on [share.streamlit.io](https://share.streamlit.io) with GitHub.
 2. Create app > from the repository `JenniferTantely/aurelijob-project`, branch `main`,
    main file path `src/aurelijob/dashboard/app.py`.
 3. Advanced settings:
@@ -46,12 +45,13 @@ the repository, an issue or a chat.
 
      ```toml
      DATABASE_URL = "<the Neon connection string>"
+     APP_PASSWORD = "<a long password of your choice>"
      ```
 4. Deploy. Dependencies come from `uv.lock`. The app starts from the repository root, so
    `search.toml` is found.
-5. Keep the app private: an app from a private repository is private by default (App settings >
-   Sharing). Only invited emails can open it; they sign in with Google. The free tier allows
-   one private app.
+5. The app asks for `APP_PASSWORD` before showing anything (ADR 0006). To change it, edit the
+   secret and reboot the app. If the private-app slot of the free tier is free, App settings >
+   Sharing > "Only specific people" adds a Google sign-in in front of it.
 
 The app sleeps after 12 hours without visits; opening it wakes it up in about a minute.
 

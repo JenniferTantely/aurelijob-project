@@ -20,3 +20,13 @@ def test_refuses_a_url_that_is_not_postgres(monkeypatch: pytest.MonkeyPatch) -> 
     get_settings.cache_clear()
     with pytest.raises(ValidationError):
         get_settings()
+
+
+def test_app_password_is_optional_and_hidden(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert get_settings().app_password is None
+    get_settings.cache_clear()
+    monkeypatch.setenv("APP_PASSWORD", "open sesame")
+    settings = get_settings()
+    assert settings.app_password is not None
+    assert settings.app_password.get_secret_value() == "open sesame"
+    assert "open sesame" not in repr(settings)

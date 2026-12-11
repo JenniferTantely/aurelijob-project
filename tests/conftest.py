@@ -13,6 +13,7 @@ from aurelijob.db import get_engine
 def fake_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[None]:
     monkeypatch.chdir(tmp_path)  # no `.env` in the working directory
     monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://test:test@localhost:1/test")
+    monkeypatch.delenv("APP_PASSWORD", raising=False)
     get_settings.cache_clear()
     get_engine.cache_clear()
     yield
