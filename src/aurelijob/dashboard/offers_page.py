@@ -11,16 +11,21 @@ from aurelijob.dashboard.format import (
     REJECT_LABELS,
     STATUS_LABELS,
     age,
+    badge,
     escape_markdown,
     paragraphs,
+    place,
     salary,
+    shorten,
 )
 from aurelijob.db import get_engine
 from aurelijob.db.models import Status
+from aurelijob.offers import RemoteScope
 from aurelijob.repository import OfferQuery, OfferView
 from aurelijob.sources import all_sources
 
 PAGE_SIZE = 25
+EXCERPT_LENGTH = 280
 AGE_CHOICES = {"Any time": None, "Last 24 hours": 1, "Last 7 days": 7, "Last 30 days": 30}
 
 
@@ -78,54 +83,107 @@ def _card(offer: OfferView, now: datetime) -> None:
     with st.container(border=True):
         main, side = st.columns([4, 1])
         with main:
-            star = ":material/star: " if offer.starred else ""
-            st.markdown(f"{star}**{escape_markdown(offer.title)}**")
-            details = [offer.company, offer.location_raw or "", age(offer.posted_at, now)]
-            pay = salary(
-                offer.salary_min, offer.salary_max, offer.salary_currency, offer.salary_period
-            )
-            if pay:
-                details.append(pay)
-            st.caption(" · ".join(escape_markdown(d) for d in details if d))
-            if offer.status is not Status.NEW:
-                st.badge(STATUS_LABELS[offer.status], color="blue")
-            if not offer.passed_filters and offer.reject_reason:
-                reason = REJECT_LABELS.get(offer.reject_reason, offer.reject_reason)
-                st.badge(f"Rejected: {reason}", color="gray")
-            if offer.duplicates:
-                st.caption(f"Also on: {', '.join(offer.duplicates)}")
+            st.subheader(escape_markdown(offer.title), anchor=False)
+            meta = [escape_markdown(offer.company), age(offer.posted_at, now)]
+            if source:
+                meta.append(f"via [{source.label}]({source.homepage})")
+            st.caption(" · ".join(meta))
+            st.markdown(" ".join(_badges(offer)))
+            if offer.description_text:
+                st.markdown(escape_markdown(shorten(offer.description_text, EXCERPT_LENGTH)))
         with side:
             st.link_button(
                 "Apply",
                 offer.apply_url or offer.url,
                 icon=":material/open_in_new:",
+                type="primary",
                 width="stretch",
             )
-            if source:
-                st.markdown(f"via [{source.label}]({source.homepage})")
-        with st.expander("Details and tracking"):
-            _tracking_form(offer)
+            _quick_tracking(offer)
+        with st.expander("Full description and notes"):
+            _notes_form(offer)
+            if offer.duplicates:
+                st.caption(f"Also on: {', '.join(offer.duplicates)}")
             if offer.categories:
                 st.caption("Categories: " + escape_markdown(", ".join(offer.categories)))
             st.markdown(paragraphs(offer.description_text[:5000]))
 
 
-def _tracking_form(offer: OfferView) -> None:
-    with st.form(key=f"state-{offer.id}", border=False):
-        left, right = st.columns([2, 1])
-        status = left.selectbox(
-            "Status",
-            list(Status),
-            index=list(Status).index(offer.status),
-            format_func=lambda s: STATUS_LABELS[s],
+def _badges(offer: OfferView) -> list[str]:
+    remote = offer.remote_scope != RemoteScope.NOT_REMOTE
+    badges = [
+        badge(
+            place(offer.remote_scope, offer.location_raw),
+            "green" if remote else "orange",
+            ":material/public:" if remote else ":material/location_on:",
         )
-        starred = right.checkbox("Starred", value=offer.starred)
+    ]
+    if offer.employment_type:
+        badges.append(badge(offer.employment_type, "blue", ":material/work:"))
+    if offer.seniority:
+        badges.append(badge(offer.seniority, "violet"))
+    pay = salary(offer.salary_min, offer.salary_max, offer.salary_currency, offer.salary_period)
+    if pay:
+        badges.append(badge(pay, "green", ":material/payments:"))
+    if offer.status is not Status.NEW:
+        badges.append(badge(STATUS_LABELS[offer.status], "primary", ":material/bookmark:"))
+    if not offer.passed_filters and offer.reject_reason:
+        reason = REJECT_LABELS.get(offer.reject_reason, offer.reject_reason)
+        badges.append(badge(f"Rejected: {reason}", "gray"))
+    return badges
+
+
+def _quick_tracking(offer: OfferView) -> None:
+    star, status = st.columns([1, 3], vertical_alignment="center")
+    star.button(
+        "",
+        key=f"star-{offer.id}",
+        icon=":material/star:" if offer.starred else ":material/star_border:",
+        help="Unstar" if offer.starred else "Star",
+        type="primary" if offer.starred else "secondary",
+        on_click=_save,
+        args=(offer,),
+        kwargs={"starred": not offer.starred},
+    )
+    status.selectbox(
+        "Status",
+        list(Status),
+        index=list(Status).index(offer.status),
+        format_func=lambda s: STATUS_LABELS[s],
+        key=f"status-{offer.id}",
+        label_visibility="collapsed",
+        on_change=_save_status,
+        args=(offer,),
+    )
+
+
+def _save_status(offer: OfferView) -> None:
+    _save(offer, status=st.session_state[f"status-{offer.id}"])
+
+
+def _save(
+    offer: OfferView,
+    *,
+    status: Status | None = None,
+    starred: bool | None = None,
+    notes: str | None = None,
+) -> None:
+    """Save one change of my tracking, keeping the other values of the offer."""
+    with Session(get_engine()) as session:
+        repository.save_state(
+            session,
+            offer.id,
+            status=offer.status if status is None else status,
+            starred=offer.starred if starred is None else starred,
+            notes=offer.notes if notes is None else notes,
+        )
+        session.commit()
+    st.toast("Saved", icon=":material/check:")
+
+
+def _notes_form(offer: OfferView) -> None:
+    with st.form(key=f"notes-{offer.id}", border=False):
         notes = st.text_area("Notes", value=offer.notes, height=80)
-        if st.form_submit_button("Save", icon=":material/save:") and status is not None:
-            with Session(get_engine()) as session:
-                repository.save_state(
-                    session, offer.id, status=status, starred=starred, notes=notes
-                )
-                session.commit()
-            st.toast("Saved", icon=":material/check:")
+        if st.form_submit_button("Save notes", icon=":material/save:"):
+            _save(offer, notes=notes)
             st.rerun()

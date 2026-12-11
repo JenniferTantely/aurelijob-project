@@ -5,6 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from aurelijob.db.models import Status
+from aurelijob.offers import RemoteScope
 
 EN_DASH = "\u2013"
 _MARKDOWN_SPECIALS = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>$~:])")
@@ -55,3 +56,28 @@ def salary(
     amounts = EN_DASH.join(f"{value:,.0f}" for value in (low, high) if value is not None)
     suffix = f"/{period}" if period else ""
     return f"{amounts} {currency or ''}{suffix}".replace("  ", " ")
+
+
+def badge(text: str, color: str, icon: str | None = None) -> str:
+    """A Streamlit Markdown badge; the text is escaped, the optional icon is `:material/<name>:`."""
+    label = escape_markdown(text)
+    return f":{color}-badge[{icon} {label}]" if icon else f":{color}-badge[{label}]"
+
+
+def place(remote_scope: str, location_raw: str | None, limit: int = 40) -> str:
+    """Where the job can be done, in a few words: "Remote, worldwide", "Remote, EMEA"…"""
+    where = shorten(location_raw or "", limit)
+    if remote_scope == RemoteScope.NOT_REMOTE:
+        return where or "On site"
+    if remote_scope == RemoteScope.WORLDWIDE or not where:
+        return "Remote, worldwide" if remote_scope == RemoteScope.WORLDWIDE else "Remote"
+    return f"Remote, {where}"
+
+
+def shorten(text: str, limit: int) -> str:
+    """The text on one line, cut at a word boundary with an ellipsis when longer than `limit`."""
+    flat = " ".join(text.split())
+    if len(flat) <= limit:
+        return flat
+    cut = flat[:limit].rsplit(" ", 1)[0] if " " in flat[:limit] else flat[:limit]
+    return cut.rstrip(" ,.;:-") + "…"
