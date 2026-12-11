@@ -7,9 +7,18 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196.svg)](https://www.conventionalcommits.org)
 
+![The offers page: cards with badges, an excerpt and quick tracking](docs/images/offers.png)
+
+## A personal tool
+
+Aurelijob is built for one person: me. The hosted dashboard is private, behind a password,
+because it holds my own tracking and notes. The code is public, and anyone can run their own copy
+with the commands in [Getting started](#getting-started).
+
 ## Status
 
-M1 done, M2 in progress: three sources, daily runs and hosting being set up. The roadmap is in [docs/PLAN.md](docs/PLAN.md), what actually works is in
+M1 done. M2 almost done: three sources and the hosted dashboard run; the daily collection is being
+confirmed. Next: M3, searching offers by meaning. The roadmap is in [docs/PLAN.md](docs/PLAN.md), what actually works is in
 [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## What it does
@@ -24,6 +33,25 @@ Next, the AI part:
 
 - Search offers by meaning, score them against my profile and explain the score (RAG, Hugging Face
   models)
+
+| One offer, opened | The sources and their last run |
+| --- | --- |
+| ![An offer with its full description and my notes](docs/images/offer-details.png) | ![The sources page](docs/images/sources.png) |
+
+## Highlights
+
+- **A real pipeline**: three sources behind one `Source` interface, a polite HTTP client (rate
+  limit, retries, `Retry-After`), filters with a recorded reason for every rejected offer,
+  cross-source duplicates, and offers retired when they leave their source (with a guard
+  against mass retirement).
+- **Sources chosen with care**: each site's terms and `robots.txt` were checked; the ones that
+  forbid automated access are left out ([ADR 0002](docs/adr/0002-sources-policy.md)).
+- **Quality checks**: mypy strict, Ruff, deptry, vulture, unit tests plus repository tests on a
+  real PostgreSQL, run by git hooks and GitHub Actions.
+- **Decisions written down** as [ADRs](docs/adr/), and progress recorded with what was verified
+  and what was not ([PROGRESS.md](docs/PROGRESS.md)).
+- **Free hosting that runs**: GitHub Actions collects every morning into Neon PostgreSQL, the
+  dashboard runs on Streamlit Community Cloud ([docs/deploy.md](docs/deploy.md)).
 
 ## Tech stack
 
