@@ -18,7 +18,8 @@ must stay private.
   It applies pending migrations, then runs `aurelijob collect`. About two minutes a day, far
   below the free quota of a private repository.
 - **Dashboard: Streamlit Community Cloud**, deployed from the private repository as a private
-  app (invited viewers sign in with Google). Dependencies come from `uv.lock`; the secrets
+  app (invited viewers sign in with Google). Superseded by ADR 0006: public repository, app
+  behind a password. Dependencies come from `uv.lock`; the secrets
   hold `DATABASE_URL`, exposed to the app as an environment variable.
 
 Steps: [deploy.md](../deploy.md).

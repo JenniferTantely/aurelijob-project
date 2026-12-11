@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import PostgresDsn
+from pydantic import PostgresDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     database_url: PostgresDsn
     search_profile_path: Path = Path("search.toml")
     """Which offers count as digital jobs; see the comments in the file."""
+    app_password: SecretStr | None = None
+    """Password asked by the dashboard. Set it wherever the dashboard is reachable by others."""
 
 
 @lru_cache

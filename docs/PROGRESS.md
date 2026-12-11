@@ -115,6 +115,7 @@ Status: in progress (code done; hosting to set up, see docs/deploy.md)
 ### Decisions
 
 - ADR-0005: Hosting ([link](adr/0005-hosting.md)); ADR-0002 gained the table of checked sites
+- ADR-0006: Public repository and a password on the dashboard ([link](adr/0006-public-repository-and-app-password.md))
 
 ### Known problems and risks
 
