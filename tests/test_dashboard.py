@@ -6,6 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from aurelijob import db, repository
+from aurelijob.dashboard.format import badge
 from aurelijob.db.models import SourceRun, Status
 from aurelijob.repository import OfferView
 
@@ -70,33 +71,53 @@ def test_app_opens_the_offers_page(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_offers_page_lists_offers_with_their_source_credit(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(repository, "search_offers", lambda *_: ([offer_view()], 1))
     app = page("offers_page")
-    markdown = " ".join(m.value for m in app.markdown)
-    assert "Python Developer" in markdown
-    assert "via [Himalayas](https://himalayas.app)" in markdown
+    assert app.subheader[0].value == "Python Developer"
     assert app.caption[0].value.startswith("1 offers")
+    assert "via [Himalayas](https://himalayas.app)" in app.caption[1].value
+    badges = app.markdown[0].value
+    assert badge("Remote, worldwide", "green", ":material/public:") in badges
+    assert badge("Full Time", "blue", ":material/work:") in badges
+    assert "Build APIs" in app.markdown[1].value
 
 
 def test_offers_page_shows_why_an_offer_was_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     rejected = offer_view(passed_filters=False, reject_reason="timezone")
     monkeypatch.setattr(repository, "search_offers", lambda *_: ([rejected], 1))
     app = page("offers_page")
-    markdown = [m.value for m in app.markdown]
-    assert ":gray-badge[Rejected: time zone excludes Madagascar (UTC+3)]" in markdown
+    expected = badge("Rejected: time zone excludes Madagascar (UTC+3)", "gray")
+    assert expected in app.markdown[0].value
 
 
-def test_offers_page_saves_my_tracking(monkeypatch: pytest.MonkeyPatch) -> None:
+def tracked(monkeypatch: pytest.MonkeyPatch, **changes: Any) -> dict[str, Any]:
     saved: dict[str, Any] = {}
-    monkeypatch.setattr(repository, "search_offers", lambda *_: ([offer_view()], 1))
+    offer = offer_view(**changes)
+    monkeypatch.setattr(repository, "search_offers", lambda *_: ([offer], 1))
     monkeypatch.setattr(
         repository, "save_state", lambda _session, offer_id, **values: saved.update(values)
     )
+    return saved
+
+
+def test_offers_page_changes_the_status_from_the_card(monkeypatch: pytest.MonkeyPatch) -> None:
+    saved = tracked(monkeypatch, notes="Keep", starred=True)
     app = page("offers_page")
-    form_status = next(s for s in app.selectbox if s.label == "Status")
-    form_status.set_value(Status.SAVED)
-    app.checkbox[0].check()
+    app.selectbox(key="status-1").set_value(Status.APPLIED).run()
+    assert saved == {"status": Status.APPLIED, "starred": True, "notes": "Keep"}
+
+
+def test_offers_page_stars_from_the_card(monkeypatch: pytest.MonkeyPatch) -> None:
+    saved = tracked(monkeypatch, status=Status.SAVED)
+    app = page("offers_page")
+    app.button(key="star-1").click().run()
+    assert saved == {"status": Status.SAVED, "starred": True, "notes": ""}
+
+
+def test_offers_page_saves_my_notes(monkeypatch: pytest.MonkeyPatch) -> None:
+    saved = tracked(monkeypatch)
+    app = page("offers_page")
     app.text_area[0].input("Good fit")
     app.button[-1].click().run()
-    assert saved == {"status": Status.SAVED, "starred": True, "notes": "Good fit"}
+    assert saved == {"status": Status.NEW, "starred": False, "notes": "Good fit"}
 
 
 def test_sources_page_shows_the_last_run(monkeypatch: pytest.MonkeyPatch) -> None:

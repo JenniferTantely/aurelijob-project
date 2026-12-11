@@ -3,3 +3,8 @@ gatherUsageStats = false
 
 [server]
 headless = true
+
+[theme]
+# Accent of the buttons, links and "primary" badges, readable on light and dark backgrounds.
+primaryColor = "#6366f1"
+baseRadius = "medium"
