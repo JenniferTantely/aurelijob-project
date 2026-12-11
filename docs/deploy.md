@@ -37,7 +37,7 @@ the repository, an issue or a chat.
 
 1. Sign in on [share.streamlit.io](https://share.streamlit.io) with GitHub and allow access to
    the private repository.
-2. Create app > from the repository `JenniferTantely/aurelijob`, branch `main`,
+2. Create app > from the repository `JenniferTantely/aurelijob-project`, branch `main`,
    main file path `src/aurelijob/dashboard/app.py`.
 3. Advanced settings:
    - Python version: 3.14 (the project needs it; pick the highest one offered if the list

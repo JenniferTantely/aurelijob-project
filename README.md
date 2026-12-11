@@ -3,7 +3,7 @@
 > IT and digital job offers in Madagascar, and remote ones worldwide, collected in one place and
 > ranked against my profile with an open-source LLM and RAG.
 
-[![CI](https://github.com/JenniferTantely/aurelijob/actions/workflows/ci.yml/badge.svg)](https://github.com/JenniferTantely/aurelijob/actions/workflows/ci.yml)
+[![CI](https://github.com/JenniferTantely/aurelijob-project/actions/workflows/ci.yml/badge.svg)](https://github.com/JenniferTantely/aurelijob-project/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196.svg)](https://www.conventionalcommits.org)
 

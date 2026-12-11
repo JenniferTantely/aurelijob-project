@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please do **not** open a public issue. Use **Security > Report a vulnerability** on the
-`JenniferTantely/aurelijob` repository, and include a description, the steps to reproduce and the
+`JenniferTantely/aurelijob-project` repository, and include a description, the steps to reproduce and the
 expected impact.
 
 ## Project rules
